@@ -1,0 +1,86 @@
+<?xml version='1.0' standalone='yes'?>
+<!DOCTYPE PLUGIN [
+ <!ENTITY name "intel-gpu-pro">
+ <!ENTITY author "joshmans">
+ <!ENTITY version "2026.12.18">
+ <!ENTITY gitURL "https://github.com/joshmans/unraid-intel-gpu-pro">
+ <!ENTITY pluginURL "&gitURL;/releases/download/&version;/&name;-&version;.txz">
+ <!ENTITY plgURL "https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/&name;.plg">
+ <!ENTITY sha256 "02ddab77e1b2797d78f1775f40807e4f331f2c717b079f5b90ba3fd06ae4d724">
+ <!ENTITY launch "Settings/IntelGpuPro">
+]>
+
+<PLUGIN name="&name;" Title="Intel GPU Pro" author="&author;" version="&version;" pluginURL="&plgURL;" launch="&launch;" icon="microchip" min="7.2.0" support="&gitURL;/issues">
+
+<DESCRIPTION>
+Live Intel GPU readings, a Dashboard tile, which Docker container is using the GPU, and a one-click way to give Plex, Jellyfin and other containers the GPU. Includes intel_gpu_top, so no other plugin is needed.
+</DESCRIPTION>
+
+<CHANGES><![CDATA[
+# Intel GPU Pro
+
+## 2026.12.18
+
+First release.
+
+- **Live readings** in **Settings > Utilities > Intel GPU Pro**: how busy each engine is (Render/3D, Video, VideoEnhance, Blitter, Compute), the clock, temperature, fan, power, how much of the time the GPU is asleep, and the PCIe link. Works with the `i915` and `xe` drivers, for Arc cards and for the graphics built into a CPU.
+- **A Dashboard tile** with GPU, Video, temperature and power rings, and the three biggest users of the GPU. It is meant to replace the Intel part of GPU Statistics; it can be switched off.
+- **Who is using the GPU**: every process with the GPU open, grouped by Docker container (or "server" for programs outside Docker), with its load per engine and its GPU memory.
+- **Docker helper**: lists your Plex, Jellyfin, Emby, Tdarr, Frigate, Immich and similar containers, tells you what to switch on inside each one, and adds `/dev/dri` to its template in one click. The template is backed up first, and Undo puts it back. Nothing is recreated for you; you press Apply in the Docker tab.
+- **Includes `intel_gpu_top`**, built from the upstream igt-gpu-tools release, so no separate plugin is needed. It sits in the plugin's own folder and does not touch `/usr/bin`.
+- **At boot** it loads the Intel graphics driver if nothing has (naming newer GPUs to the driver with `force_probe`), and makes the GPU's device files usable by containers that do not run as root. Both can be switched off.
+- It reads only while a page that shows it is open. There is no background process.
+- Works on Unraid 7.2 and newer.
+]]></CHANGES>
+
+<!-- installpkg, not upgradepkg: upgradepkg derives a package's name by stripping the last three
+     dash fields, and name-version.txz derives to "intel-gpu". Nothing is matched by name, so older
+     versions of this plugin are removed explicitly first. This step only removes package records,
+     never settings, because it runs before the download. -->
+<FILE Run="/bin/bash">
+<INLINE>
+for pkg in /var/log/packages/&name;-*; do
+  if [ -e "$pkg" ]; then removepkg "$(basename "$pkg")" >/dev/null 2>&amp;1; fi
+done
+exit 0
+</INLINE>
+</FILE>
+
+<FILE Name="/boot/config/plugins/&name;/&name;-&version;.txz" Run="installpkg">
+<URL>&pluginURL;</URL>
+<SHA256>&sha256;</SHA256>
+</FILE>
+
+<FILE Run="/bin/bash">
+<INLINE>
+mkdir -p /boot/config/plugins/&name;
+
+# installpkg keeps whatever modes the archive had, so set them here
+chown -R root:root /usr/local/emhttp/plugins/&name;
+chmod -R 755 /usr/local/emhttp/plugins/&name;
+find /usr/local/emhttp/plugins/&name; -type f -exec chmod 644 {} \;
+chmod 755 /usr/local/emhttp/plugins/&name;/bin/intel_gpu_top /usr/local/emhttp/plugins/&name;/scripts/*
+
+# Unraid reinstalls every plugin at boot, so this runs on every boot too: load the Intel driver if nothing has,
+# and make /dev/dri usable by containers (both can be switched off in the settings)
+php -q /usr/local/emhttp/plugins/&name;/scripts/boot.php
+
+rm -f $(ls /boot/config/plugins/&name;/&name;-*.txz 2>/dev/null | grep -v "&version;")
+echo "Intel GPU Pro &version; installed"
+</INLINE>
+</FILE>
+
+<FILE Run="/bin/bash" Method="remove">
+<INLINE>
+rm -f /boot/config/plugins/&name;/&name;-*.txz
+# Unraid does not forget the package on its own: without this, reinstalling the same
+# version before a reboot is skipped as "already installed" and installs nothing
+for pkg in /var/log/packages/&name;-*; do
+  [ -e "$pkg" ] &amp;&amp; removepkg "$(basename "$pkg")" >/dev/null 2>&amp;1
+done
+rm -rf /usr/local/emhttp/plugins/&name; /tmp/&name;
+# config.json (your settings) is kept so a reinstall picks up where you left off
+</INLINE>
+</FILE>
+
+</PLUGIN>

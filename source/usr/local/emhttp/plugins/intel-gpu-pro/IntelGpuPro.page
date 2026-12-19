@@ -1,0 +1,5 @@
+Menu="Utilities"
+Title="Intel GPU Pro"
+Icon="microchip"
+---
+<?PHP require_once "/usr/local/emhttp/plugins/intel-gpu-pro/include/page.php"; ?>

@@ -1,0 +1,192 @@
+[
+
+{
+	"period": {
+		"duration": 1143.396978,
+		"unit": "ms"
+	},
+	"frequency": {
+		"requested": 743.398851,
+		"actual": 278.118629,
+		"unit": "MHz"
+	},
+	"interrupts": {
+		"count": 90.957036,
+		"unit": "irq/s"
+	},
+	"rc6": {
+		"value": 43.357120,
+		"unit": "%"
+	},
+	"engines": {
+		"Render/3D": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Blitter": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Video": {
+			"busy": 6.226266,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"VideoEnhance": {
+			"busy": 2.089122,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Compute": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		}
+	},
+	"clients": {
+		"4291618424": {
+			"name": "ffmpeg",
+			"pid": "3348872",
+			"memory": {
+				"system": {
+					"total": "60841984",
+					"shared": "0",
+					"resident": "57671680",
+					"purgeable": "0",
+					"active": "0"
+				},
+				"local": {
+					"total": "85884928",
+					"shared": "0",
+					"resident": "68255744",
+					"purgeable": "131072",
+					"active": "0"
+				}
+			},
+			"engine-classes": {
+				"Render/3D": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Blitter": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Video": {
+					"busy": "15.069949",
+					"unit": "%"
+				},
+				"VideoEnhance": {
+					"busy": "4.594360",
+					"unit": "%"
+				},
+				"Compute": {
+					"busy": "0.000000",
+					"unit": "%"
+				}
+			}
+		}
+	}
+},
+{
+	"period": {
+		"duration": 2087.703154,
+		"unit": "ms"
+	},
+	"frequency": {
+		"requested": 680.173327,
+		"actual": 229.917744,
+		"unit": "MHz"
+	},
+	"interrupts": {
+		"count": 92.446093,
+		"unit": "irq/s"
+	},
+	"rc6": {
+		"value": 46.948958,
+		"unit": "%"
+	},
+	"engines": {
+		"Render/3D": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Blitter": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Video": {
+			"busy": 7.097805,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"VideoEnhance": {
+			"busy": 2.163097,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Compute": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		}
+	},
+	"clients": {
+		"4291618424": {
+			"name": "ffmpeg",
+			"pid": "3348872",
+			"memory": {
+				"system": {
+					"total": "60841984",
+					"shared": "0",
+					"resident": "57671680",
+					"purgeable": "0",
+					"active": "0"
+				},
+				"local": {
+					"total": "85884928",
+					"shared": "0",
+					"resident": "68255744",
+					"purgeable": "131072",
+					"active": "0"
+				}
+			},
+			"engine-classes": {
+				"Render/3D": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Blitter": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Video": {
+					"busy": "14.028731",
+					"unit": "%"
+				},
+				"VideoEnhance": {
+					"busy": "4.346108",
+					"unit": "%"
+				},
+				"Compute": {
+					"busy": "0.000000",
+					"unit": "%"
+				}
+			}
+		}
+	}
+}]
