@@ -19,7 +19,7 @@ if ($igpTile) {
 <tbody id="igp-tile" title="Intel GPU Pro" data-api="{$igpBase}/include/api.php">
 <tr><td>
   <i class="fa fa-microchip f32"></i>
-  <div class="section">Intel GPU<br><span id="igp-t-name">Looking for the GPU...</span><br><br></div>
+  <div class="section">Intel GPU Pro<br><span id="igp-t-name">Looking for the GPU...</span><br><br></div>
   <a href="/Settings/IntelGpuPro" title="Open Intel GPU Pro"><i class="fa fa-fw fa-cog control"></i></a>
 </td></tr>
 <tr><td>

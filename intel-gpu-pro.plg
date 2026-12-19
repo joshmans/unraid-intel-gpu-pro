@@ -6,11 +6,11 @@
  <!ENTITY gitURL "https://github.com/joshmans/unraid-intel-gpu-pro">
  <!ENTITY pluginURL "&gitURL;/releases/download/&version;/&name;-&version;.txz">
  <!ENTITY plgURL "https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/&name;.plg">
- <!ENTITY sha256 "ed56f40bf8f2d1c5b984c4c8209738a10b761b7b97a408560bed7236739c3a0b">
+ <!ENTITY sha256 "6ff615f565fa7b557c34514b92c2bca626b1bd8775ba4bd21c33e37e753e87c4">
  <!ENTITY launch "Settings/IntelGpuPro">
 ]>
 
-<PLUGIN name="&name;" Title="Intel GPU Pro" author="&author;" version="&version;" pluginURL="&plgURL;" launch="&launch;" icon="microchip" min="7.2.0" support="&gitURL;/issues">
+<PLUGIN name="&name;" Title="Intel GPU Pro" author="&author;" version="&version;" pluginURL="&plgURL;" launch="&launch;" icon="intel-gpu-pro.png" min="7.2.0" support="&gitURL;/issues">
 
 <DESCRIPTION>
 Live Intel GPU readings, a Dashboard tile, which Docker container is using the GPU, and a one-click way to give Plex, Jellyfin and other containers the GPU. Includes intel_gpu_top, so no other plugin is needed.

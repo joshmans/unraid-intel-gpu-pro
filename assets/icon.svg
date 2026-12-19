@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16293b"/><stop offset="1" stop-color="#0a1520"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0071c5"/><stop offset="1" stop-color="#4fd1ff"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="52" fill="url(#bg)" stroke="#2b4558" stroke-width="3"/>
+  <!-- the dial: a ring open at the bottom, with its track behind it -->
+  <circle cx="128" cy="128" r="86" fill="none" stroke="#2b3d4e" stroke-width="16" stroke-linecap="round" stroke-dasharray="405 541" transform="rotate(135 128 128)"/>
+  <circle cx="128" cy="128" r="86" fill="none" stroke="url(#arc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="290 541" transform="rotate(135 128 128)"/>
+  <!-- the chip -->
+  <g stroke="#cfe8f7" stroke-width="5" stroke-linecap="round">
+    <path d="M108 96v-14M128 96v-14M148 96v-14M108 160v14M128 160v14M148 160v14M96 108H82M96 128H82M96 148H82M160 108h14M160 128h14M160 148h14"/>
+  </g>
+  <rect x="96" y="96" width="64" height="64" rx="10" fill="#13293b" stroke="#cfe8f7" stroke-width="5"/>
+  <rect x="112" y="112" width="32" height="32" rx="6" fill="#4fd1ff"/>
+  <path d="M121 135l8-14 8 14z" fill="#0a1520"/>
+</svg>
