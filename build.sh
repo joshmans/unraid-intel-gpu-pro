@@ -30,7 +30,12 @@ find package-temp -type f -exec chmod 644 {} \;
 chmod 755 "package-temp/$PLUG/bin/intel_gpu_top" "package-temp/$PLUG/scripts/"*
 
 # COPYFILE_DISABLE keeps macOS from adding ._ files to the archive
-COPYFILE_DISABLE=1 tar -C package-temp -cJf "packages/$NAME-$VERSION.txz" usr
+# Only the plugin's own folder goes in the archive. Entries for usr/, usr/local/ and so on would set the owner of
+# those system folders when installpkg unpacks it as root.
+COPYFILE_DISABLE=1 tar -C package-temp --owner=0 --group=0 --numeric-owner -cJf "packages/$NAME-$VERSION.txz" "$PLUG" 2>/dev/null \
+  || COPYFILE_DISABLE=1 tar -C package-temp --uid 0 --gid 0 -cJf "packages/$NAME-$VERSION.txz" "$PLUG"
+# Refuse to publish a package that touches anything outside that folder
+if tar -tJf "packages/$NAME-$VERSION.txz" | grep -v "^$PLUG/" ; then echo "package has entries outside $PLUG/" >&2; exit 1; fi
 rm -rf package-temp
 SHA256=$(sha "packages/$NAME-$VERSION.txz")
 
