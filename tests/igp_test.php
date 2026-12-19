@@ -35,7 +35,7 @@ check('a damaged settings file falls back to the defaults', igp_load_settings() 
 make_server($root);
 $gpus = igp_discover_gpus();
 check('only the Intel GPU is found', count($gpus) === 1 && $gpus[0]['id'] === 'card1', json_encode(array_column($gpus, 'id')));
-check('it is named from lspci', ($gpus[0]['name'] ?? '') === 'Intel DG2 [Arc A310]', $gpus[0]['name'] ?? '');
+check('it is named by its product name from lspci', ($gpus[0]['name'] ?? '') === 'Arc A310', $gpus[0]['name'] ?? '');
 check('driver, pci address and render node are read', $gpus[0]['driver'] === 'i915' && $gpus[0]['pci'] === '0000:85:00.0' && $gpus[0]['render'] === 'renderD128');
 check('a card is not called integrated', $gpus[0]['integrated'] === false);
 check('the picker finds it', igp_pick_gpu($gpus)['id'] === 'card1' && igp_pick_gpu($gpus, 'card9')['id'] === 'card1');
@@ -45,6 +45,12 @@ check('temperature, fan and power limit are read', $m['temp_c'] === 33.0 && $m['
 check('the PCIe link is read', $m['link']['speed'] === '2.5 GT/s PCIe' && $m['link']['width'] === 1 && $m['link']['max_width'] === 8);
 putenv("IGP_LSPCI=/nonexistent");
 check('a missing lspci gives a plain name', strpos(igp_discover_gpus()[0]['name'], 'Intel GPU (0x56a6)') === 0, igp_discover_gpus()[0]['name']);
+putenv("IGP_LSPCI=$root/lspci");
+foreach ([['Alder Lake-S GT1 [UHD Graphics 770]', 'UHD Graphics 770'], ['Meteor Lake-P [Intel Arc Graphics]', 'Intel Arc Graphics'], ['Some Future Chip', 'Intel Some Future Chip']] as [$raw, $want]) {
+    put("$root/lspci2", "#!/bin/sh\necho '00:02.0 \"VGA compatible controller\" \"Intel Corporation\" \"$raw\" -r04 -p00'\n"); chmod("$root/lspci2", 0755);
+    putenv("IGP_LSPCI=$root/lspci2");
+    check("lspci name \"$raw\" is shown as \"$want\"", igp_gpu_name('0000:00:02.0', '0x4680') === $want, igp_gpu_name('0000:00:02.0', '0x4680'));
+}
 putenv("IGP_LSPCI=$root/lspci");
 
 // a CPU's own graphics, and a server with no Intel GPU at all
@@ -96,7 +102,7 @@ putenv('IGP_IGT=' . fake_igt($root, 'igt-busy.json'));
 igp_rmtree("$root/cache");
 $g = igp_discover_gpus()[0];
 $t1 = igp_telemetry($g, 0.0);
-check('a reading has the GPU, clocks, engines and who is using it', $t1['gpu']['name'] === 'Intel DG2 [Arc A310]' && count($t1['engines']) === 5 && $t1['load'] > 1 && count($t1['groups']) === 1);
+check('a reading has the GPU, clocks, engines and who is using it', $t1['gpu']['name'] === 'Arc A310' && count($t1['engines']) === 5 && $t1['load'] > 1 && count($t1['groups']) === 1);
 check('power is unknown on the first reading', $t1['power_w'] === null);
 check('temperature and fan come from the kernel', $t1['temp_c'] === 33.0 && $t1['fan_rpm'] === 2787);
 $t2 = igp_telemetry($g, 60.0);

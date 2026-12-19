@@ -77,7 +77,9 @@ function igp_save_settings(array $s): bool {
 
 /* ------------------------------------------------------------------ the GPUs */
 
-/** "Intel Corporation DG2 [Arc A310]" style names from lspci, or a plain fallback built from the PCI id. */
+/** The name people know the GPU by. lspci says "DG2 [Arc A310]" or "Alder Lake-S GT1 [UHD Graphics 770]": the part in
+ *  brackets is the product name, so that is what is shown. Without brackets the whole name is used, with "Intel" in
+ *  front. When lspci says nothing, a plain name built from the PCI id. */
 function igp_gpu_name(string $pci, string $deviceId): string {
     $line = '';
     $bin = igp_env('IGP_LSPCI', 'lspci');
@@ -87,6 +89,7 @@ function igp_gpu_name(string $pci, string $deviceId): string {
     }
     $f = $line !== '' ? str_getcsv($line, ' ', '"', '') : [];
     $dev = isset($f[3]) ? igp_clean((string)$f[3], 80) : '';
+    if ($dev !== '' && preg_match('/\[([^\]]{2,60})\]/', $dev, $m)) return trim($m[1]);
     if ($dev !== '') return 'Intel ' . $dev;
     return 'Intel GPU (' . igp_clean($deviceId, 10) . ')';
 }
