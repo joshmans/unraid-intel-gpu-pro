@@ -29,8 +29,10 @@ find package-temp -type d -exec chmod 755 {} \;
 find package-temp -type f -exec chmod 644 {} \;
 chmod 755 "package-temp/$PLUG/bin/intel_gpu_top" "package-temp/$PLUG/scripts/"*
 
+# Only the plugin's own folder goes in: entries for usr, usr/local and so on would set the owner of those
+# system folders when the package is installed.
 # COPYFILE_DISABLE keeps macOS from adding ._ files to the archive
-COPYFILE_DISABLE=1 tar -C package-temp -cJf "packages/$NAME-$VERSION.txz" usr
+COPYFILE_DISABLE=1 tar -C package-temp -cJf "packages/$NAME-$VERSION.txz" "$PLUG"
 rm -rf package-temp
 SHA256=$(sha "packages/$NAME-$VERSION.txz")
 

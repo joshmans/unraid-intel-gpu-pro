@@ -14,7 +14,7 @@ function igp_sys(): string       { return rtrim(igp_env('IGP_SYS', '/sys'), '/')
 function igp_proc(): string      { return rtrim(igp_env('IGP_PROC', '/proc'), '/'); }
 function igp_docker_dir(): string { return rtrim(igp_env('IGP_DOCKER_DIR', '/var/lib/docker/containers'), '/'); }
 function igp_templates_dir(): string { return rtrim(igp_env('IGP_TEMPLATES', '/boot/config/plugins/dockerMan/templates-user'), '/'); }
-function igp_cache_dir(): string { return rtrim(igp_env('IGP_CACHE', '/tmp/intel-gpu-pro'), '/'); }
+function igp_cache_dir(): string { return rtrim(igp_env('IGP_CACHE', '/var/run/intel-gpu-pro'), '/'); }
 function igp_config_path(): string { return igp_env('IGP_CONFIG', '/boot/config/plugins/intel-gpu-pro/config.json'); }
 function igp_plugin_dir(): string { return igp_env('IGP_PLUGIN_DIR', dirname(__DIR__)); }
 
