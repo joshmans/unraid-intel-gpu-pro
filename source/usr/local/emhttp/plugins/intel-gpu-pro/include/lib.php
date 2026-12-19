@@ -384,30 +384,40 @@ function igp_telemetry(array $g, float $maxAge = 1.5): array {
 
 /* ------------------------------------------------------------------ Docker templates */
 
-/** Apps that can use an Intel GPU, with what to tell the user about each. First match wins. */
+/** Apps that can use an Intel GPU, with what to tell the user about each. An app is recognised by its image (the
+ *  repository) or by an exact container name, never by a word inside a name: a container called Audplexus or
+ *  PostgreSQL_Immich is not Plex or Immich. First match wins. */
 function igp_app_profiles(): array {
     return [
-        ['id' => 'plex', 'match' => '/plex/i', 'label' => 'Plex',
+        ['id' => 'plex', 'label' => 'Plex', 'name' => '/^plex(media)?(server)?$/i', 'repo' => '#(^|/)(plexinc/pms-docker|linuxserver/plex|plex)(:|$)#i',
          'tip' => 'Needs Plex Pass. In Plex: Settings, Transcoder, turn on "Use hardware acceleration when available" and pick the Intel GPU.'],
-        ['id' => 'jellyfin', 'match' => '/jellyfin/i', 'label' => 'Jellyfin',
+        ['id' => 'jellyfin', 'label' => 'Jellyfin', 'name' => '/^jellyfin$/i', 'repo' => '#(^|/)(jellyfin/jellyfin|linuxserver/jellyfin)(:|$)#i',
          'tip' => 'In Jellyfin: Dashboard, Playback, Transcoding, choose Intel QuickSync (QSV) or VAAPI, with the device /dev/dri/renderD128.'],
-        ['id' => 'emby', 'match' => '/emby/i', 'label' => 'Emby',
+        ['id' => 'emby', 'label' => 'Emby', 'name' => '/^emby(server)?$/i', 'repo' => '#(^|/)(emby/embyserver|linuxserver/emby)(:|$)#i',
          'tip' => 'Needs Emby Premiere. In Emby: Settings, Transcoding, pick Intel QuickSync or VAAPI.'],
-        ['id' => 'tdarr', 'match' => '/tdarr/i', 'label' => 'Tdarr',
+        ['id' => 'tdarr', 'label' => 'Tdarr', 'name' => '/^tdarr(_node)?$/i', 'repo' => '#(^|/)haveagitgat/tdarr(_node)?(:|$)#i',
          'tip' => 'Use a node (or the internal node) and choose the QSV or VAAPI encoders in your flow.'],
-        ['id' => 'unmanic', 'match' => '/unmanic/i', 'label' => 'Unmanic', 'tip' => 'Choose the VAAPI or QSV encoder in the video encoder plugin.'],
-        ['id' => 'fileflows', 'match' => '/fileflows/i', 'label' => 'FileFlows', 'tip' => 'Choose a hardware encoder in the video flow elements.'],
-        ['id' => 'handbrake', 'match' => '/handbrake/i', 'label' => 'HandBrake', 'tip' => 'Choose a QuickSync (QSV) encoder in the video tab.'],
-        ['id' => 'frigate', 'match' => '/frigate/i', 'label' => 'Frigate', 'tip' => 'Set hwaccel_args to preset-vaapi (or preset-intel-qsv) in the Frigate config.'],
-        ['id' => 'immich', 'match' => '/immich/i', 'label' => 'Immich', 'tip' => 'In Immich: Administration, Video Transcoding, set Hardware acceleration to Quick Sync.'],
-        ['id' => 'scrypted', 'match' => '/scrypted/i', 'label' => 'Scrypted', 'tip' => 'Enable hardware decoding in the camera or plugin settings.'],
-        ['id' => 'photoprism', 'match' => '/photoprism/i', 'label' => 'PhotoPrism', 'tip' => 'Set PHOTOPRISM_FFMPEG_ENCODER to intel.'],
-        ['id' => 'ollama', 'match' => '/ollama/i', 'label' => 'Ollama', 'tip' => 'Needs an Intel-enabled image (for example one built on IPEX-LLM); the stock image does not use Intel GPUs.'],
+        ['id' => 'unmanic', 'label' => 'Unmanic', 'name' => '/^unmanic$/i', 'repo' => '#(^|/)josh5/unmanic(:|$)#i',
+         'tip' => 'Choose the VAAPI or QSV encoder in the video encoder plugin.'],
+        ['id' => 'fileflows', 'label' => 'FileFlows', 'name' => '/^fileflows$/i', 'repo' => '#(^|/)revenz/fileflows(:|$)#i',
+         'tip' => 'Choose a hardware encoder in the video flow elements.'],
+        ['id' => 'handbrake', 'label' => 'HandBrake', 'name' => '/^handbrake$/i', 'repo' => '#(^|/)jlesage/handbrake(:|$)#i',
+         'tip' => 'Choose a QuickSync (QSV) encoder in the video tab.'],
+        ['id' => 'frigate', 'label' => 'Frigate', 'name' => '/^frigate$/i', 'repo' => '#(^|/)blakeblackshear/frigate(:|$)#i',
+         'tip' => 'Set hwaccel_args to preset-vaapi (or preset-intel-qsv) in the Frigate config.'],
+        ['id' => 'immich', 'label' => 'Immich', 'name' => '/^immich([_-]server)?$/i', 'repo' => '#(^|/)immich-app/immich-server(:|$)#i',
+         'tip' => 'In Immich: Administration, Video Transcoding, set Hardware acceleration to Quick Sync.'],
+        ['id' => 'scrypted', 'label' => 'Scrypted', 'name' => '/^scrypted$/i', 'repo' => '#(^|/)koush/scrypted(:|$)#i',
+         'tip' => 'Enable hardware decoding in the camera or plugin settings.'],
+        ['id' => 'photoprism', 'label' => 'PhotoPrism', 'name' => '/^photoprism$/i', 'repo' => '#(^|/)photoprism/photoprism(:|$)#i',
+         'tip' => 'Set PHOTOPRISM_FFMPEG_ENCODER to intel.'],
+        ['id' => 'ollama', 'label' => 'Ollama', 'name' => '/^ollama$/i', 'repo' => '#(^|/)ollama/ollama(:|$)#i',
+         'tip' => 'Needs an Intel-enabled image (for example one built on IPEX-LLM); the stock image does not use Intel GPUs.'],
     ];
 }
 
 function igp_profile_for(string $name, string $repo): ?array {
-    foreach (igp_app_profiles() as $p) if (preg_match($p['match'], $name . ' ' . $repo)) return $p;
+    foreach (igp_app_profiles() as $p) if (preg_match($p['name'], $name) || preg_match($p['repo'], $repo)) return $p;
     return null;
 }
 

@@ -6,7 +6,7 @@
  <!ENTITY gitURL "https://github.com/joshmans/unraid-intel-gpu-pro">
  <!ENTITY pluginURL "&gitURL;/releases/download/&version;/&name;-&version;.txz">
  <!ENTITY plgURL "https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/&name;.plg">
- <!ENTITY sha256 "02ddab77e1b2797d78f1775f40807e4f331f2c717b079f5b90ba3fd06ae4d724">
+ <!ENTITY sha256 "ed56f40bf8f2d1c5b984c4c8209738a10b761b7b97a408560bed7236739c3a0b">
  <!ENTITY launch "Settings/IntelGpuPro">
 ]>
 
