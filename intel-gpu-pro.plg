@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
  <!ENTITY name "intel-gpu-pro">
  <!ENTITY author "joshmans">
- <!ENTITY version "2026.12.19">
+ <!ENTITY version "2026.12.24">
  <!ENTITY gitURL "https://github.com/joshmans/unraid-intel-gpu-pro">
  <!ENTITY pluginURL "&gitURL;/releases/download/&version;/&name;-&version;.txz">
  <!ENTITY plgURL "https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/&name;.plg">
- <!ENTITY sha256 "c02b6b196a942fc4c3b72c2c9322e7e4b0044b210e40677628ee8ad583a6db97">
+ <!ENTITY sha256 "4c410848dca8076a49835da6275b2bb04da57fa4b9ab4621aff05e1d5e1b91ac">
  <!ENTITY launch "Settings/IntelGpuPro">
 ]>
 
@@ -18,6 +18,10 @@ Live Intel GPU readings, a Dashboard tile, which Docker container is using the G
 
 <CHANGES><![CDATA[
 # Intel GPU Pro
+
+## 2026.12.24
+
+- **New setting: Let other plugins use intel_gpu_top** (off by default). GPU Statistics and other plugins run `intel_gpu_top` by name and could not find the copy bundled here, so without the separate Intel GPU TOP plugin they showed "Vendor utility not found". The setting adds a link at `/usr/bin/intel_gpu_top`. It never replaces a copy that is already there, and turning it off or removing this plugin takes only its own link away.
 
 ## 2026.12.19
 
