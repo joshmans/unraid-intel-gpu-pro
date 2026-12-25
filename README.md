@@ -6,7 +6,7 @@ An Unraid plugin for Intel GPUs, both Arc cards and the graphics built into a CP
 - **A Dashboard tile** with GPU, Video, temperature and power rings and the biggest users of the GPU. It can replace the Intel part of the GPU Statistics plugin.
 - **Who is using the GPU**: each process with the GPU open, grouped by Docker container (or "server" for programs outside Docker), with its load per engine and its GPU memory.
 - **Docker helper**: lists your Plex, Jellyfin, Emby, Tdarr, Frigate, Immich and similar containers, says what to switch on inside each one, and adds `/dev/dri` to its template in one click. The template is backed up first and Undo puts it back. You press Apply in the Docker tab yourself.
-- **Includes `intel_gpu_top`**, so the separate Intel GPU TOP plugin is not needed. It lives in the plugin's own folder and does not touch `/usr/bin`.
+- **Includes `intel_gpu_top`**, so this plugin does not need the separate Intel GPU TOP plugin. It lives in the plugin's own folder and does not touch `/usr/bin`.
 - **At boot** it loads the Intel graphics driver if nothing has (naming newer GPUs to the driver with `force_probe`) and makes the GPU's device files usable by containers that do not run as root. Each can be switched off.
 
 Works on Unraid 7.2 and newer, with the `i915` and `xe` drivers.
@@ -19,7 +19,7 @@ Works on Unraid 7.2 and newer, with the `i915` and `xe` drivers.
 https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/intel-gpu-pro.plg
 ```
 
-If the Intel GPU TOP plugin is installed, you can remove it afterwards. Turn off the two boot options in the settings first if you would rather keep another plugin doing that job.
+The Intel GPU TOP plugin can stay installed. **Keep it if you use GPU Statistics for your Intel GPU** (or anything else that runs `intel_gpu_top` by name): the copy in this plugin sits in its own folder, so other plugins cannot find it, and GPU Statistics shows "Vendor utility not found" without one. If nothing else needs it, you can remove it. Turn off the two boot options in the settings first if you would rather keep another plugin doing that job.
 
 ## How it reads the GPU
 
