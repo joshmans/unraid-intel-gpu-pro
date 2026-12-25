@@ -56,7 +56,7 @@ function make_server(string $root, string $pci = '0000:85:00.0'): void {
 function set_env(string $root): void {
     putenv("IGP_SYS=$root/sys"); putenv("IGP_PROC=$root/proc"); putenv("IGP_DOCKER_DIR=$root/docker");
     putenv("IGP_TEMPLATES=$root/templates"); putenv("IGP_CACHE=$root/cache"); putenv("IGP_CONFIG=$root/cfg/config.json");
-    putenv("IGP_PLUGIN_DIR=$root/plugin");
+    putenv("IGP_PLUGIN_DIR=$root/plugin"); putenv("IGP_SHARE=$root/usr-bin/intel_gpu_top");
     putenv("IGP_LSPCI=$root/lspci"); putenv('IGP_IGT');
     put("$root/lspci", "#!/bin/sh\necho '85:00.0 \"VGA compatible controller\" \"Intel Corporation\" \"DG2 [Arc A310]\" -r05 -p00 \"Sparkle Computer Co., Ltd.\" \"A380 ECO\"'\n");
     chmod("$root/lspci", 0755);

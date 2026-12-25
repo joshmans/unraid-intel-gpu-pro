@@ -35,7 +35,7 @@ function igp_clean(string $s, int $max = 120): string {
 /* ------------------------------------------------------------------ settings */
 
 function igp_default_settings(): array {
-    return ['poll_seconds' => 3, 'gpu' => '', 'tile' => true, 'load_driver' => true, 'fix_permissions' => true];
+    return ['poll_seconds' => 3, 'gpu' => '', 'tile' => true, 'load_driver' => true, 'fix_permissions' => true, 'share_igt' => false];
 }
 
 function igp_load_settings(): array {
@@ -58,7 +58,7 @@ function igp_validate_settings(array $in, array $cur): array {
         if (is_string($in['gpu']) && preg_match('/^(card\d+)?$/', $in['gpu'])) $out['gpu'] = $in['gpu'];
         else $err['gpu'] = 'Not a GPU.';
     }
-    foreach (['tile', 'load_driver', 'fix_permissions'] as $k) {
+    foreach (['tile', 'load_driver', 'fix_permissions', 'share_igt'] as $k) {
         if (!array_key_exists($k, $in)) continue;
         if (is_bool($in[$k])) $out[$k] = $in[$k];
         else $err[$k] = 'Must be on or off.';
@@ -73,6 +73,29 @@ function igp_save_settings(array $s): bool {
     $tmp = $path . '.tmp' . getmypid();
     if (@file_put_contents($tmp, json_encode($s, JSON_PRETTY_PRINT) . "\n") === false) return false;
     return @rename($tmp, $path);
+}
+
+/* ------------------------------------------------------------------ sharing intel_gpu_top */
+
+/** Where other plugins (GPU Statistics among them) find the tool: it has to be on the system's path by name. */
+function igp_share_path(): string { return igp_env('IGP_SHARE', '/usr/bin/intel_gpu_top'); }
+function igp_bundled_igt(): string { return igp_plugin_dir() . '/bin/intel_gpu_top'; }
+
+/** 'shared': the system command is a link to our copy. 'other': something else provides it. 'none': nothing does. */
+function igp_share_state(): string {
+    clearstatcache();
+    $p = igp_share_path();
+    if (is_link($p) && readlink($p) === igp_bundled_igt()) return 'shared';
+    return (is_link($p) || file_exists($p)) ? 'other' : 'none';
+}
+
+/** Makes or removes the link. Only ever adds where nothing is, and only ever removes our own link.
+ *  Returns the state afterwards. */
+function igp_share_apply(bool $on): string {
+    $state = igp_share_state();
+    if ($on && $state === 'none' && is_file(igp_bundled_igt())) @symlink(igp_bundled_igt(), igp_share_path());
+    if (!$on && $state === 'shared') @unlink(igp_share_path());
+    return igp_share_state();
 }
 
 /* ------------------------------------------------------------------ the GPUs */

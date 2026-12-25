@@ -26,6 +26,7 @@ function igp_handle(string $action, array $req, string $method = 'POST'): array 
                 'version' => igp_version(), 'settings' => $settings, 'selected' => $sel['id'] ?? null,
                 'gpus' => array_map('igp_gpu_summary', $gpus),
                 'igt' => ['present' => igp_igt_binary() !== null],
+                'share' => igp_share_state(),
             ]];
 
         case 'telemetry':
@@ -49,7 +50,7 @@ function igp_handle(string $action, array $req, string $method = 'POST'): array 
             [$new, $errors] = igp_validate_settings($in, $settings);
             if ($errors) return [422, ['errors' => $errors, 'settings' => $settings]];
             if (!igp_save_settings($new)) return [500, ['error' => 'could not write ' . igp_config_path()]];
-            return [200, ['settings' => $new]];
+            return [200, ['settings' => $new, 'share' => igp_share_apply($new['share_igt'])]];
     }
     return [400, ['error' => 'unknown action']];
 }

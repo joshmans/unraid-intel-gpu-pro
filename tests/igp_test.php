@@ -219,5 +219,24 @@ check('attach with a bad name is refused through the API too', $st === 422 && $b
 check('the state lists the GPU and the selected one', $b['selected'] === 'card1' && count($b['gpus']) === 1);
 check('the answers contain no file system paths', strpos(json_encode(igp_handle('telemetry', ['gpu' => 'card1'], 'GET')[1]), $root) === false && strpos(json_encode($b), $root) === false);
 
+/* ---- sharing intel_gpu_top with other plugins */
+$link = "$root/usr-bin/intel_gpu_top"; @mkdir(dirname($link), 0777, true);
+check('sharing is off until it is switched on', igp_default_settings()['share_igt'] === false && igp_share_state() === 'none');
+check('with no bundled copy no link is made', igp_share_apply(true) === 'none' && !is_link($link));
+put(igp_bundled_igt(), "#!/bin/sh\n");
+check('switching it on links our copy', igp_share_apply(true) === 'shared' && readlink($link) === igp_bundled_igt());
+check('...and doing it again changes nothing', igp_share_apply(true) === 'shared');
+check('switching it off removes the link', igp_share_apply(false) === 'none' && !is_link($link));
+put($link, "another plugin's copy\n");
+check("another plugin's copy is never replaced", igp_share_apply(true) === 'other' && file_get_contents($link) === "another plugin's copy\n");
+check('...or removed', igp_share_apply(false) === 'other' && is_file($link));
+unlink($link); symlink("$root/elsewhere", $link);
+check("someone else's link is left alone, even a broken one", igp_share_apply(true) === 'other' && igp_share_apply(false) === 'other' && readlink($link) === "$root/elsewhere");
+unlink($link);
+[$st, $b] = igp_handle('save', ['settings' => '{"share_igt":true}'], 'POST');
+check('saving the setting applies it at once', $st === 200 && $b['share'] === 'shared' && is_link($link));
+[$st, $b] = igp_handle('save', ['settings' => '{"share_igt":false}'], 'POST');
+check('...both ways', $b['share'] === 'none' && !is_link($link));
+
 igp_rmtree($root);
 finish('igp');

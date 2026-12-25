@@ -83,6 +83,8 @@ rm -f /boot/config/plugins/&name;/&name;-*.txz
 for pkg in /var/log/packages/&name;-*; do
   [ -e "$pkg" ] &amp;&amp; removepkg "$(basename "$pkg")" >/dev/null 2>&amp;1
 done
+# the link made by the "other plugins" setting, and only if it is ours
+if [ "$(readlink /usr/bin/intel_gpu_top)" = /usr/local/emhttp/plugins/&name;/bin/intel_gpu_top ]; then rm -f /usr/bin/intel_gpu_top; fi
 rm -rf /usr/local/emhttp/plugins/&name; /var/run/&name; /tmp/&name;
 # config.json (your settings) is kept so a reinstall picks up where you left off
 </INLINE>

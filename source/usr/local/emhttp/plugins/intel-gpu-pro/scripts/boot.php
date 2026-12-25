@@ -24,6 +24,8 @@ if ($s['load_driver']) {
         echo "Intel GPU Pro: driver left alone (" . $plan['reason'] . ")\n";
     }
 }
+// only touches the system command when the setting is on, or to take our own link away
+if (igp_share_apply($s['share_igt']) === 'shared') echo "Intel GPU Pro: intel_gpu_top is available to other plugins\n";
 if ($s['fix_permissions']) {
     $changed = igp_fix_dri_permissions();
     if ($changed) igp_log('opened up ' . implode(', ', $changed) . ' for containers');
