@@ -1,5 +1,9 @@
 # Intel GPU Pro
 
+## 2026.12.24
+
+- **New setting: Let other plugins use intel_gpu_top** (off by default). GPU Statistics and other plugins run `intel_gpu_top` by name and could not find the copy bundled here, so without the separate Intel GPU TOP plugin they showed "Vendor utility not found". The setting adds a link at `/usr/bin/intel_gpu_top`. It never replaces a copy that is already there, and turning it off or removing this plugin takes only its own link away.
+
 ## 2026.12.19
 
 - **The package no longer touches system folders.** The first release also stored entries for `/usr`, `/usr/local`, `/usr/local/emhttp` and `/usr/local/emhttp/plugins`, owned by the build machine's user id (1001), so installing it changed who owns those folders on the server. The package now holds only the plugin's own folder, owned by root, and the build refuses to produce one that holds anything else. If you installed 2026.12.18, those folders stay owned by 1001 until the next reboot (Unraid rebuilds them at boot), or you can run `chown root:root /usr /usr/local /usr/local/emhttp /usr/local/emhttp/plugins` once.

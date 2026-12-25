@@ -263,12 +263,21 @@
       row('Load the Intel driver at boot', drv);
       var perm = el('input'); perm.type = 'checkbox'; perm.checked = !!s.fix_permissions;
       row('Let containers use /dev/dri', perm);
-      ui.settings.appendChild(el('div', 'igp-dim', 'The last two run when the server starts: the driver is loaded only if nothing has loaded it, and the GPU\u2019s device files are made usable by containers that do not run as root. Turn them off if another plugin already does this.'));
+      var share = el('input'); share.type = 'checkbox'; share.checked = !!s.share_igt;
+      row('Let other plugins use intel_gpu_top', share);
+      var shareNote = el('div', 'igp-dim');
+      function describeShare(st) {
+        shareNote.textContent = 'For GPU Statistics and others that run intel_gpu_top by name. Adds /usr/bin/intel_gpu_top, only when nothing else provides it. ' +
+          (st === 'shared' ? 'Now: shared from this plugin.' : st === 'other' ? 'Now: another copy is installed and is being left alone.' : 'Now: not available to other plugins.');
+      }
+      describeShare(state.share); ui.settings.appendChild(shareNote);
+      ui.settings.appendChild(el('div', 'igp-dim', 'The two boot options run when the server starts: the driver is loaded only if nothing has loaded it, and the GPU\u2019s device files are made usable by containers that do not run as root. Turn them off if another plugin already does this.'));
       var save = el('button', 'igp-btn', 'Save'), note = el('span', 'igp-dim');
       save.onclick = function () {
         save.disabled = true;
-        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, load_driver: drv.checked, fix_permissions: perm.checked }) }).then(function (r) {
+        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, load_driver: drv.checked, fix_permissions: perm.checked, share_igt: share.checked }) }).then(function (r) {
           save.disabled = false;
+          if (r.ok) describeShare(r.body.share);
           note.textContent = r.ok ? ' Saved. The Dashboard tile and the boot options change the next time they load or the server starts.' : ' Could not save.';
         }, function () { save.disabled = false; note.textContent = ' Could not reach the server.'; });
       };
