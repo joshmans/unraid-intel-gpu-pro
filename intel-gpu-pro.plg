@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
  <!ENTITY name "intel-gpu-pro">
  <!ENTITY author "joshmans">
- <!ENTITY version "2026.12.24">
+ <!ENTITY version "2026.12.28">
  <!ENTITY gitURL "https://github.com/joshmans/unraid-intel-gpu-pro">
  <!ENTITY pluginURL "&gitURL;/releases/download/&version;/&name;-&version;.txz">
  <!ENTITY plgURL "https://raw.githubusercontent.com/joshmans/unraid-intel-gpu-pro/main/&name;.plg">
- <!ENTITY sha256 "4c410848dca8076a49835da6275b2bb04da57fa4b9ab4621aff05e1d5e1b91ac">
+ <!ENTITY sha256 "ad06bef6130f46fc579041be3bd8d200b979c3a789b7309fc36095288db85b10">
  <!ENTITY launch "Settings/IntelGpuPro">
 ]>
 
@@ -18,6 +18,10 @@ Live Intel GPU readings, a Dashboard tile, which Docker container is using the G
 
 <CHANGES><![CDATA[
 # Intel GPU Pro
+
+## 2026.12.28
+
+- The Plugins page now shows the plugin as Intel GPU Pro instead of intel-gpu-pro.
 
 ## 2026.12.24
 
