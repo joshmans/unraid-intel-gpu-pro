@@ -1,5 +1,9 @@
 # Intel GPU Pro
 
+## 2026.12.28
+
+- The Plugins page now shows the plugin as Intel GPU Pro instead of intel-gpu-pro.
+
 ## 2026.12.24
 
 - **New setting: Let other plugins use intel_gpu_top** (off by default). GPU Statistics and other plugins run `intel_gpu_top` by name and could not find the copy bundled here, so without the separate Intel GPU TOP plugin they showed "Vendor utility not found". The setting adds a link at `/usr/bin/intel_gpu_top`. It never replaces a copy that is already there, and turning it off or removing this plugin takes only its own link away.
