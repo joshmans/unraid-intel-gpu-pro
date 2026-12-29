@@ -63,30 +63,36 @@
 
   /* ------------------------------------------------------------ the tile */
   function initTile() {
-    var line = document.getElementById('igp-t-line'), users = document.getElementById('igp-t-users');
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('#igp-tile .igp-tile-gpu'));
     getJson({ action: 'state' }).then(function (s) {
-      poll((s.settings && s.settings.poll_seconds) || 3, function () {
-        return getJson({ action: 'telemetry' }).then(function (d) {
-          if (!d.gpu) { document.getElementById('igp-t-name').textContent = 'No Intel GPU found'; return; }
-          document.getElementById('igp-t-name').textContent = d.gpu.name;
-          setRing('t-load', d.load || 0, pct(d.load));
-          var v = videoBusy(d);
-          setRing('t-video', v || 0, pct(v));
-          setRing('t-temp', d.temp_c || 0, d.temp_c === null ? '--' : Math.round(d.temp_c) + '\u00b0', tempLevel(d.temp_c));
-          setRing('t-power', d.power_w !== null && d.power_limit_w ? d.power_w / d.power_limit_w * 100 : (d.power_w || 0),
-                  d.power_w === null ? '--' : Math.round(d.power_w) + 'W');
-          var bits = [fmtMhz(d.freq.actual)];
-          if (d.fan_rpm) bits.push('fan ' + d.fan_rpm + ' rpm');
-          line.textContent = bits.join(' \u00b7 ');
-          clear(users);
-          (d.groups || []).slice(0, 3).forEach(function (g) {
-            var row = el('div', 'igp-user');
-            row.appendChild(el('span', 'igp-user-name', g.name));
-            row.appendChild(el('span', 'igp-user-val', pct(g.busy)));
-            users.appendChild(row);
-          });
-          if (!(d.groups || []).length) users.appendChild(el('div', 'igp-user igp-dim', 'Nothing is using the GPU'));
+      blocks.forEach(function (b) { tileBlock(b, blocks.length === 1, (s.settings && s.settings.poll_seconds) || 3); });
+    });
+  }
+  function tileBlock(block, only, seconds) {
+    var k = block.getAttribute('data-key'), want = block.getAttribute('data-gpu');
+    var line = document.getElementById('igp-' + k + '-line'), users = document.getElementById('igp-' + k + '-users');
+    var title = only ? document.getElementById('igp-t-name') : null;
+    poll(seconds, function () {
+      return getJson(want ? { action: 'telemetry', gpu: want } : { action: 'telemetry' }).then(function (d) {
+        if (!d.gpu) { (title || line).textContent = 'No Intel GPU found'; return; }
+        if (title) title.textContent = d.gpu.name;
+        setRing(k + '-load', d.load || 0, pct(d.load));
+        var v = videoBusy(d);
+        setRing(k + '-video', v || 0, pct(v));
+        setRing(k + '-temp', d.temp_c || 0, d.temp_c === null ? '--' : Math.round(d.temp_c) + '\u00b0', tempLevel(d.temp_c));
+        setRing(k + '-power', d.power_w !== null && d.power_limit_w ? d.power_w / d.power_limit_w * 100 : (d.power_w || 0),
+                d.power_w === null ? '--' : Math.round(d.power_w) + 'W');
+        var bits = [fmtMhz(d.freq.actual)];
+        if (d.fan_rpm) bits.push('fan ' + d.fan_rpm + ' rpm');
+        line.textContent = bits.join(' \u00b7 ');
+        clear(users);
+        (d.groups || []).slice(0, 3).forEach(function (g) {
+          var row = el('div', 'igp-user');
+          row.appendChild(el('span', 'igp-user-name', g.name));
+          row.appendChild(el('span', 'igp-user-val', pct(g.busy)));
+          users.appendChild(row);
         });
+        if (!(d.groups || []).length) users.appendChild(el('div', 'igp-user igp-dim', 'Nothing is using the GPU'));
       });
     });
   }
@@ -259,6 +265,8 @@
       row('GPU to show', gpu);
       var tile = el('input'); tile.type = 'checkbox'; tile.checked = !!s.tile;
       row('Show the Dashboard tile', tile);
+      var both = el('input'); both.type = 'checkbox'; both.checked = !!s.tile_all;
+      if (state.gpus.length > 1) row('Show every Intel GPU in the tile', both);
       var drv = el('input'); drv.type = 'checkbox'; drv.checked = !!s.load_driver;
       row('Load the Intel driver at boot', drv);
       var perm = el('input'); perm.type = 'checkbox'; perm.checked = !!s.fix_permissions;
@@ -275,7 +283,7 @@
       var save = el('button', 'igp-btn', 'Save'), note = el('span', 'igp-dim');
       save.onclick = function () {
         save.disabled = true;
-        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, load_driver: drv.checked, fix_permissions: perm.checked, share_igt: share.checked }) }).then(function (r) {
+        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, tile_all: both.checked, load_driver: drv.checked, fix_permissions: perm.checked, share_igt: share.checked }) }).then(function (r) {
           save.disabled = false;
           if (r.ok) describeShare(r.body.share);
           note.textContent = r.ok ? ' Saved. The Dashboard tile and the boot options change the next time they load or the server starts.' : ' Could not save.';
