@@ -1,5 +1,9 @@
 # Intel GPU Pro
 
+## 2026.12.29
+
+- **Show every Intel GPU.** With two or more GPUs (for example an Arc card and the processor's graphics), a new setting shows each one on the Dashboard tile and on the plugin's page. It is off by default.
+
 ## 2026.12.28
 
 - The Plugins page now shows the plugin as Intel GPU Pro instead of intel-gpu-pro.

@@ -24,8 +24,9 @@
 .igp-ring-fg { stroke: #4f9dff; stroke-dashoffset: 150.8; transition: stroke-dashoffset .5s ease, stroke .3s ease; }
 .igp-ring-fg.igp-warm { stroke: #f59e0b; }
 .igp-ring-fg.igp-hot { stroke: #ef4444; }
-#igp-video-ring { stroke: #a78bfa; } #igp-freq-ring { stroke: #38bdf8; } #igp-temp-ring { stroke: #22c55e; } #igp-power-ring { stroke: #f59e0b; }
-#igp-temp-ring.igp-warm { stroke: #f59e0b; } #igp-temp-ring.igp-hot { stroke: #ef4444; }
+.igp-root [id$="video-ring"] { stroke: #a78bfa; } .igp-root [id$="freq-ring"] { stroke: #38bdf8; } .igp-root [id$="temp-ring"] { stroke: #22c55e; } .igp-root [id$="power-ring"] { stroke: #f59e0b; }
+.igp-root [id$="temp-ring"].igp-warm { stroke: #f59e0b; } .igp-root [id$="temp-ring"].igp-hot { stroke: #ef4444; }
+.igp-panel + .igp-panel { border-top: 2px solid rgba(128,128,128,.35); padding-top: 12px; }
 .igp-ring-val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 600; }
 .igp-ring-lbl { opacity: .7; margin-top: 2px; }
 .igp-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; }
@@ -56,9 +57,11 @@
 .igp-tile-wrap .igp-rings { gap: 4px; }
 .igp-tile-wrap .igp-ring-box { width: 70px; height: 70px; }
 .igp-tile-wrap .igp-ring-val { font-size: 1.2rem; }
-.igp-tile-wrap #igp-t-load-ring { stroke: #4f9dff; } .igp-tile-wrap #igp-t-video-ring { stroke: #a78bfa; }
-.igp-tile-wrap #igp-t-temp-ring { stroke: #22c55e; } .igp-tile-wrap #igp-t-power-ring { stroke: #f59e0b; }
-.igp-tile-wrap #igp-t-temp-ring.igp-warm { stroke: #f59e0b; } .igp-tile-wrap #igp-t-temp-ring.igp-hot { stroke: #ef4444; }
+.igp-tile-wrap [id$="-load-ring"] { stroke: #4f9dff; } .igp-tile-wrap [id$="-video-ring"] { stroke: #a78bfa; }
+.igp-tile-wrap [id$="-temp-ring"] { stroke: #22c55e; } .igp-tile-wrap [id$="-power-ring"] { stroke: #f59e0b; }
+.igp-tile-wrap [id$="-temp-ring"].igp-warm { stroke: #f59e0b; } .igp-tile-wrap [id$="-temp-ring"].igp-hot { stroke: #ef4444; }
+.igp-tile-gpu + .igp-tile-gpu { border-top: 1px solid rgba(128,128,128,.3); margin-top: 8px; padding-top: 6px; }
+.igp-tile-name { text-align: center; font-weight: bold; margin-bottom: 4px; }
 .igp-tile-line { text-align: center; opacity: .75; margin: 4px 0; }
 .igp-tile-users { margin-top: 4px; }
 .igp-user { display: flex; justify-content: space-between; padding: 1px 4px; }
