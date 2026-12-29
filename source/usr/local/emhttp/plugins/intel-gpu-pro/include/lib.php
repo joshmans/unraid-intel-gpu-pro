@@ -35,7 +35,7 @@ function igp_clean(string $s, int $max = 120): string {
 /* ------------------------------------------------------------------ settings */
 
 function igp_default_settings(): array {
-    return ['poll_seconds' => 3, 'gpu' => '', 'tile' => true, 'tile_all' => false, 'load_driver' => true, 'fix_permissions' => true, 'share_igt' => false];
+    return ['poll_seconds' => 3, 'gpu' => '', 'tile' => true, 'show_all' => false, 'load_driver' => true, 'fix_permissions' => true, 'share_igt' => false];
 }
 
 function igp_load_settings(): array {
@@ -58,7 +58,7 @@ function igp_validate_settings(array $in, array $cur): array {
         if (is_string($in['gpu']) && preg_match('/^(card\d+)?$/', $in['gpu'])) $out['gpu'] = $in['gpu'];
         else $err['gpu'] = 'Not a GPU.';
     }
-    foreach (['tile', 'tile_all', 'load_driver', 'fix_permissions', 'share_igt'] as $k) {
+    foreach (['tile', 'show_all', 'load_driver', 'fix_permissions', 'share_igt'] as $k) {
         if (!array_key_exists($k, $in)) continue;
         if (is_bool($in[$k])) $out[$k] = $in[$k];
         else $err[$k] = 'Must be on or off.';

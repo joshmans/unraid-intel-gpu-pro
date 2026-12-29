@@ -3,7 +3,7 @@
 An Unraid plugin for Intel GPUs, both Arc cards and the graphics built into a CPU.
 
 - **Live readings** in **Settings > Utilities > Intel GPU Pro**: how busy each engine is (Render/3D, Video, VideoEnhance, Blitter, Compute), the clock, temperature, fan, power, and the PCIe link.
-- **A Dashboard tile** with GPU, Video, temperature and power rings and the biggest users of the GPU. With more than one Intel GPU, **Show every Intel GPU in the tile** gives each its own rings. It can replace the Intel part of the GPU Statistics plugin.
+- **A Dashboard tile** with GPU, Video, temperature and power rings and the biggest users of the GPU. With more than one Intel GPU, **Show every Intel GPU** shows each of them, on the tile and on the plugin's page. It can replace the Intel part of the GPU Statistics plugin.
 - **Who is using the GPU**: each process with the GPU open, grouped by Docker container (or "server" for programs outside Docker), with its load per engine and its GPU memory.
 - **Docker helper**: lists your Plex, Jellyfin, Emby, Tdarr, Frigate, Immich and similar containers, says what to switch on inside each one, and adds `/dev/dri` to its template in one click. The template is backed up first and Undo puts it back. You press Apply in the Docker tab yourself.
 - **Includes `intel_gpu_top`**, so this plugin does not need the separate Intel GPU TOP plugin. It lives in the plugin's own folder, and nothing is added to `/usr/bin` unless you turn on the setting that shares it with other plugins.

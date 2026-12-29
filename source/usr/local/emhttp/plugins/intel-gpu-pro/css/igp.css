@@ -24,8 +24,9 @@
 .igp-ring-fg { stroke: #4f9dff; stroke-dashoffset: 150.8; transition: stroke-dashoffset .5s ease, stroke .3s ease; }
 .igp-ring-fg.igp-warm { stroke: #f59e0b; }
 .igp-ring-fg.igp-hot { stroke: #ef4444; }
-#igp-video-ring { stroke: #a78bfa; } #igp-freq-ring { stroke: #38bdf8; } #igp-temp-ring { stroke: #22c55e; } #igp-power-ring { stroke: #f59e0b; }
-#igp-temp-ring.igp-warm { stroke: #f59e0b; } #igp-temp-ring.igp-hot { stroke: #ef4444; }
+.igp-root [id$="video-ring"] { stroke: #a78bfa; } .igp-root [id$="freq-ring"] { stroke: #38bdf8; } .igp-root [id$="temp-ring"] { stroke: #22c55e; } .igp-root [id$="power-ring"] { stroke: #f59e0b; }
+.igp-root [id$="temp-ring"].igp-warm { stroke: #f59e0b; } .igp-root [id$="temp-ring"].igp-hot { stroke: #ef4444; }
+.igp-panel + .igp-panel { border-top: 2px solid rgba(128,128,128,.35); padding-top: 12px; }
 .igp-ring-val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 600; }
 .igp-ring-lbl { opacity: .7; margin-top: 2px; }
 .igp-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; }

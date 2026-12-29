@@ -4,7 +4,7 @@ require_once __DIR__ . '/lib.php';
 
 /** The GPUs the tile shows: every one (cards before the CPU's own graphics) when asked to, else the chosen one. */
 function igp_tile_gpus(array $gpus, array $settings): array {
-    if (!empty($settings['tile_all']) && count($gpus) > 1) {
+    if (!empty($settings['show_all']) && count($gpus) > 1) {
         usort($gpus, fn($a, $b) => (int)$a['integrated'] <=> (int)$b['integrated']);
         return $gpus;
     }

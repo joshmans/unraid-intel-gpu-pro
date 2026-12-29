@@ -2,7 +2,7 @@
 
 ## 2026.12.29
 
-- **Show every Intel GPU in the tile.** With two or more GPUs (for example an Arc card and the processor's graphics), a new setting gives each its own rings on the Dashboard. It is off by default.
+- **Show every Intel GPU.** With two or more GPUs (for example an Arc card and the processor's graphics), a new setting shows each one on the Dashboard tile and on the plugin's page. It is off by default.
 
 ## 2026.12.28
 

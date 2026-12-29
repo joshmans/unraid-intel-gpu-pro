@@ -117,47 +117,34 @@
   }
   function pill(text, cls) { return el('span', 'igp-pill' + (cls ? ' igp-' + cls : ''), text); }
 
-  function initApp() {
-    var app = document.getElementById('igp-app');
+  /* The live, engines and "using it" cards for one GPU. With `many`, each GPU gets its own, under its name. */
+  function gpuPanel(key, many, head) {
     var history = [];
-    var ui = {};
-
-    var head = el('div', 'igp-head');
-    var title = el('div', 'igp-title', 'Intel GPU Pro');
-    ui.sub = el('div', 'igp-sub', 'Looking for the GPU...');
-    var tcol = el('div'); tcol.appendChild(title); tcol.appendChild(ui.sub);
-    head.appendChild(tcol);
-    ui.pills = el('div', 'igp-pills');
-    head.appendChild(ui.pills);
-    app.appendChild(head);
-
-    ui.warn = el('div', 'igp-warn'); ui.warn.style.display = 'none'; app.appendChild(ui.warn);
+    var ui = { sub: head.sub, pills: head.pills };
+    var root = el('div', 'igp-panel');
+    var id = function (n) { return key + n; };
+    if (many) {
+      var h = el('div', 'igp-head'), col = el('div');
+      ui.sub = el('div', 'igp-card-title', 'Looking for the GPU...'); col.appendChild(ui.sub);
+      ui.pills = el('div', 'igp-pills'); h.appendChild(col); h.appendChild(ui.pills); root.appendChild(h);
+    }
+    ui.warn = el('div', 'igp-warn'); ui.warn.style.display = 'none'; root.appendChild(ui.warn);
 
     var rings = section('Live');
     var rrow = el('div', 'igp-rings');
-    [['load', 'GPU load'], ['video', 'Video'], ['freq', 'Clock'], ['temp', 'Temp'], ['power', 'Power']].forEach(function (r) { rrow.appendChild(ringBox(r[0], r[1])); });
+    [['load', 'GPU load'], ['video', 'Video'], ['freq', 'Clock'], ['temp', 'Temp'], ['power', 'Power']].forEach(function (r) { rrow.appendChild(ringBox(id(r[0]), r[1])); });
     rings.appendChild(rrow);
     ui.facts = el('div', 'igp-facts'); rings.appendChild(ui.facts);
     ui.spark = el('div', 'igp-spark'); rings.appendChild(ui.spark);
-    app.appendChild(rings);
+    root.appendChild(rings);
 
     var eng = section('Engines');
     ui.engines = el('div', 'igp-engines'); eng.appendChild(ui.engines);
-    app.appendChild(eng);
+    root.appendChild(eng);
 
     var use = section('Using the GPU right now');
     ui.groups = el('div', 'igp-groups'); use.appendChild(ui.groups);
-    app.appendChild(use);
-
-    var help = section('Docker apps');
-    help.appendChild(el('div', 'igp-note', 'Adds the GPU to a container\u2019s template (a backup is kept). After adding it, open the container in the Docker tab, choose Edit and press Apply so Unraid recreates it.'));
-    ui.templates = el('div', 'igp-templates'); help.appendChild(ui.templates);
-    ui.msg = el('div', 'igp-msg'); help.appendChild(ui.msg);
-    app.appendChild(help);
-
-    var set = section('Settings');
-    ui.settings = el('div', 'igp-settings'); set.appendChild(ui.settings);
-    app.appendChild(set);
+    root.appendChild(use);
 
     function renderTelemetry(d) {
       if (!d.gpu) { ui.sub.textContent = 'No Intel GPU was found on this server.'; showWarn(d.warnings); return; }
@@ -168,11 +155,11 @@
       if (d.link && d.link.speed) ui.pills.appendChild(pill('PCIe ' + d.link.speed.replace(/ GT\/s.*/, '') + ' GT/s x' + (d.link.width || '?')));
       showWarn(d.warnings);
 
-      setRing('load', d.load || 0, pct(d.load));
-      var v = videoBusy(d); setRing('video', v || 0, pct(v));
-      setRing('freq', d.freq.max ? (d.freq.actual || 0) / d.freq.max * 100 : 0, d.freq.actual === null ? '--' : Math.round(d.freq.actual));
-      setRing('temp', d.temp_c || 0, d.temp_c === null ? '--' : Math.round(d.temp_c) + '\u00b0', tempLevel(d.temp_c));
-      setRing('power', d.power_w !== null && d.power_limit_w ? d.power_w / d.power_limit_w * 100 : (d.power_w || 0), d.power_w === null ? '--' : Math.round(d.power_w) + 'W');
+      setRing(key + 'load', d.load || 0, pct(d.load));
+      var v = videoBusy(d); setRing(key + 'video', v || 0, pct(v));
+      setRing(key + 'freq', d.freq.max ? (d.freq.actual || 0) / d.freq.max * 100 : 0, d.freq.actual === null ? '--' : Math.round(d.freq.actual));
+      setRing(key + 'temp', d.temp_c || 0, d.temp_c === null ? '--' : Math.round(d.temp_c) + '\u00b0', tempLevel(d.temp_c));
+      setRing(key + 'power', d.power_w !== null && d.power_limit_w ? d.power_w / d.power_limit_w * 100 : (d.power_w || 0), d.power_w === null ? '--' : Math.round(d.power_w) + 'W');
 
       clear(ui.facts);
       var facts = [['Clock', fmtMhz(d.freq.actual) + ' of ' + fmtMhz(d.freq.max)], ['Asked for', fmtMhz(d.freq.requested)],
@@ -222,6 +209,34 @@
       ui.spark.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><polyline points="' + pts + '"></polyline></svg>';
     }
 
+    return { root: root, render: renderTelemetry };
+  }
+
+  function initApp() {
+    var app = document.getElementById('igp-app');
+    var ui = {};
+
+    var head = el('div', 'igp-head');
+    var title = el('div', 'igp-title', 'Intel GPU Pro');
+    ui.sub = el('div', 'igp-sub', 'Looking for the GPU...');
+    var tcol = el('div'); tcol.appendChild(title); tcol.appendChild(ui.sub);
+    head.appendChild(tcol);
+    ui.pills = el('div', 'igp-pills');
+    head.appendChild(ui.pills);
+    app.appendChild(head);
+
+    ui.panels = el('div'); app.appendChild(ui.panels);
+
+    var help = section('Docker apps');
+    help.appendChild(el('div', 'igp-note', 'Adds the GPU to a container\u2019s template (a backup is kept). After adding it, open the container in the Docker tab, choose Edit and press Apply so Unraid recreates it.'));
+    ui.templates = el('div', 'igp-templates'); help.appendChild(ui.templates);
+    ui.msg = el('div', 'igp-msg'); help.appendChild(ui.msg);
+    app.appendChild(help);
+
+    var set = section('Settings');
+    ui.settings = el('div', 'igp-settings'); set.appendChild(ui.settings);
+    app.appendChild(set);
+
     function renderTemplates(list) {
       clear(ui.templates);
       if (!list.length) { ui.templates.appendChild(el('div', 'igp-dim', 'No Docker templates were found. Containers made with Compose are not listed here.')); return; }
@@ -265,8 +280,8 @@
       row('GPU to show', gpu);
       var tile = el('input'); tile.type = 'checkbox'; tile.checked = !!s.tile;
       row('Show the Dashboard tile', tile);
-      var both = el('input'); both.type = 'checkbox'; both.checked = !!s.tile_all;
-      if (state.gpus.length > 1) row('Show every Intel GPU in the tile', both);
+      var both = el('input'); both.type = 'checkbox'; both.checked = !!s.show_all;
+      if (state.gpus.length > 1) row('Show every Intel GPU', both);
       var drv = el('input'); drv.type = 'checkbox'; drv.checked = !!s.load_driver;
       row('Load the Intel driver at boot', drv);
       var perm = el('input'); perm.type = 'checkbox'; perm.checked = !!s.fix_permissions;
@@ -283,9 +298,10 @@
       var save = el('button', 'igp-btn', 'Save'), note = el('span', 'igp-dim');
       save.onclick = function () {
         save.disabled = true;
-        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, tile_all: both.checked, load_driver: drv.checked, fix_permissions: perm.checked, share_igt: share.checked }) }).then(function (r) {
+        postJson('save', { settings: JSON.stringify({ poll_seconds: parseInt(poll.value, 10), gpu: gpu.value, tile: tile.checked, show_all: both.checked, load_driver: drv.checked, fix_permissions: perm.checked, share_igt: share.checked }) }).then(function (r) {
           save.disabled = false;
           if (r.ok) describeShare(r.body.share);
+          if (r.ok && both.checked !== !!s.show_all) { location.reload(); return; }   // the page is built differently
           note.textContent = r.ok ? ' Saved. The Dashboard tile and the boot options change the next time they load or the server starts.' : ' Could not save.';
         }, function () { save.disabled = false; note.textContent = ' Could not reach the server.'; });
       };
@@ -296,7 +312,14 @@
     getJson({ action: 'state' }).then(function (state) {
       renderSettings(state);
       getJson({ action: 'templates' }).then(function (t) { renderTemplates(t.templates || []); });
-      poll(state.settings.poll_seconds || 3, function () { return getJson({ action: 'telemetry' }).then(renderTelemetry); });
+      var many = !!state.settings.show_all && state.gpus.length > 1;
+      var list = many ? state.gpus.slice().sort(function (a, b) { return (a.integrated ? 1 : 0) - (b.integrated ? 1 : 0); }) : [null];
+      if (many) ui.sub.textContent = list.length + ' Intel GPUs';
+      list.forEach(function (g, i) {
+        var panel = gpuPanel(many ? 'p' + i + '-' : '', many, ui);
+        ui.panels.appendChild(panel.root);
+        poll(state.settings.poll_seconds || 3, function () { return getJson(g ? { action: 'telemetry', gpu: g.id } : { action: 'telemetry' }).then(panel.render); });
+      });
     });
   }
 
